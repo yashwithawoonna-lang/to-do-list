@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="welcome">
+  <h2>Welcome, {{ current_user.username }}!</h2>
+  <p class="quote">"Stay organized, stay productive."</p>
+</div>
+
+<h3>Your Tasks</h3>
+<table>
+  <tr><th>Title</th><th>Description</th><th>Due Date</th><th>Priority</th><th>Status</th></tr>
+  {% for task in tasks %}
+  <tr>
+    <td>{{ task.title }}</td>
+    <td>{{ task.description }}</td>
+    <td>{{ task.due_date }}</td>
+    <td>{{ task.priority }}</td>
+    <td>{{ task.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
